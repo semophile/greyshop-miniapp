@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // Run a task (tgcloud/tasks/<name>.js) on a schedule: cron, 5 fields, UTC.
+  // "schedules": {
+  //   "daily-digest": { "task": "digest", "cron": "0 6 * * *" }
+  // },
+  "static": {
+    // Serve index.html for unknown paths (client-side routing):
+    // "spa": true,
+    // Let browsers cache content-hashed files for a year (Vite puts them here):
+    "immutable": ["/assets/*"],
+    // The build output folder, hosted as the Mini App:
+    "source": "dist"
+  }
+}

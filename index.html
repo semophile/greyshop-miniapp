@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F2F1EF" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Grey Shop — каталог</title>
+    <link rel="preload" href="/bulldog.webp" as="image" />
+    <link rel="preload" href="/wordmark.webp" as="image" />
+    <link rel="preload" href="/chain.webp" as="image" />
+  </head>
+  <body>
+    <div class="bg-chains" aria-hidden="true"></div>
+
+    <div class="splash" aria-hidden="true">
+      <img class="splash-chain splash-chain--tr" src="/chain.webp" alt="" />
+      <img class="splash-chain splash-chain--bl" src="/chain.webp" alt="" />
+      <div class="splash-logo">
+        <img class="splash-dog" src="/bulldog.webp" alt="" />
+        <img class="splash-word" src="/wordmark.webp" alt="" />
+      </div>
+    </div>
+
+    <main class="app">
+      <header class="hero">
+        <button type="button" class="admin-open" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+          Админка
+        </button>
+        <div class="hero-logo">
+          <img class="hero-dog" src="/bulldog.webp" alt="" />
+          <h1 class="hero-word"><img src="/wordmark.webp" alt="Grey Shop" /></h1>
+        </div>
+      </header>
+
+      <div class="bar-sentinel"></div>
+      <div class="bar">
+        <div class="bar-row">
+          <span class="bar-dog" aria-hidden="true"></span>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+            <input type="search" enterkeyhint="search" autocomplete="off" placeholder="Бренд или вещь" aria-label="Поиск по каталогу" />
+            <button type="button" class="search-clear" aria-label="Очистить поиск" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>
+            </button>
+          </label>
+          <div class="sort">
+            <button type="button" class="sort-btn" aria-haspopup="listbox" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" /></svg>
+              <span class="sort-label">Новые</span>
+            </button>
+            <ul class="sort-menu" role="listbox" hidden>
+              <li role="option" data-sort="new">Сначала новые</li>
+              <li role="option" data-sort="cheap">Сначала дешевле</li>
+              <li role="option" data-sort="expensive">Сначала дороже</li>
+            </ul>
+          </div>
+        </div>
+        <nav class="chips" aria-label="Категории"></nav>
+      </div>
+
+      <section class="grid" aria-live="polite"></section>
+      <div class="state" hidden></div>
+    </main>
+
+    <div class="sheet-backdrop" hidden></div>
+    <article class="sheet" role="dialog" aria-modal="true" hidden></article>
+    <section class="admin-panel" aria-label="Админка" hidden></section>
+    <div class="toast" role="status" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
